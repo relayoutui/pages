@@ -5,19 +5,20 @@
    Below 350px the page keeps its width and scrolls sideways, in place of squeezing the demo's title bar, its tabs and
    the icon row further. The fixed header is as wide as the window and has room. */
 body > main,
-body > footer {
+body > product-footer {
     min-width: 350px;
 }
 
-/* The hero's line is longer than the 40rem the base gives a section's text, and runs on one line while it fits */
-.section-hero .section-body {
-    max-width: 46rem;
+/* The footer's element (product-pages.js) draws a <footer> into itself. A custom element is inline until it is told
+   otherwise, and the width above holds only on a block */
+body > product-footer {
+    display: block;
 }
 
 /* ── The hero's two tones ──
-   The icons are the focus, in the full text colour. The title, the four names and the line under them share one
-   step down, --hero-soft: the text colour mixed 60% with the page's background, so it steps down the same way in
-   light and in dark. Measured 2026-11-09 on the hero's wash: dark 5.3, light 4.9, both over the 4.5:1 that text
+   The icons are the focus, in the full text colour. The title and the lines under the icons share one step down,
+   --hero-soft: the text colour mixed 60% with the page's background, so it steps down the same way in light and in
+   dark. Measured 2026-11-09 on the hero's wash: dark 5.3, light 4.9, both over the 4.5:1 that text
    asks for (pages-base.css, the Accessibility target). The magenta stays on the Documentation button. */
 .section-hero {
     --hero-soft: color-mix(in oklab, var(--text) 60%, var(--bg));
