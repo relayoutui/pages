@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="assets/css/home.css" />
     <script type="module" src="assets/js/home.js"></script>
     <script type="module" src="assets/js/demo.js"></script>
+    <script defer src="assets/js/product-pages.js"></script>
 </head>
 <body>
     <!-- The icons here, the theme toggle and the four layouts, are Phosphor Icons (https://phosphoricons.com), regular
@@ -73,7 +74,7 @@
                         </li>
                     </ul>
                     <div class="rl-column rl-align-center rl-gap-xl">
-                        <p class="section-body">Four layouts set the direction. Utilities adjust the positioning. Optional extras add the fine touch.</p>
+                        <p class="section-body">Four layouts set the direction: column, row, grid and frame.<br />Utilities adjust the positioning: gap, alignment, padding and size.<br />Extras add the fine touch: colors, fonts and shadows.</p>
                         <div class="rl-row rl-gap-m rl-justify-center">
                             <a href="docs/" class="btn btn-brand btn-lg">Documentation</a>
                         </div>
@@ -237,7 +238,7 @@
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
                         </div>
                         <p class="doc-card-title">Four layouts</p>
-                        <p class="doc-card-body">Column, row, grid and frame. Four names to learn. Utilities adjust the positioning: gap, alignment, padding and size. Optional extras add the fine touch: color, fonts and shadows.</p>
+                        <p class="doc-card-body">Column, row, grid and frame. Four names to learn. Utilities adjust the positioning: gap, alignment, padding and size. Optional extras add the fine touch: colors, fonts and shadows.</p>
                     </div>
                     <div class="doc-card">
                         <div class="doc-card-icon">
@@ -279,57 +280,8 @@
         </section>
     </main>
 
-    <footer>
-        <!-- The product sites' footer (product-footer in the portal): no .container, so the columns line up under
-             the header's logo, inside the same gutter -->
-        <div class="footer-columns">
-            <div class="rl-grid rl-grid-fit-m rl-gap-xl">
-                <div class="rl-column rl-gap-s">
-                    <a href="./" class="footer-logo">
-                        <img src="assets/images/relayout-mark.svg" alt="" class="footer-logo-mark" />
-                        <span class="footer-logo-word" translate="no">Relayout</span>
-                    </a>
-                    <p class="footer-tagline">Rethink the layout</p>
-                </div>
-                <div class="rl-column rl-gap-s">
-                    <span class="footer-heading">Package</span>
-                    <div class="rl-column rl-gap-xs">
-                        <a href="docs/install/" class="footer-sdk">@relayoutui/relayout</a>
-                        <div class="rl-row rl-gap-m footer-links footer-sdk-links">
-                            <a href="https://github.com/relayoutui/relayout" target="_blank" rel="noopener noreferrer">GitHub</a>
-                            <a href="https://www.npmjs.com/package/@relayoutui/relayout" target="_blank" rel="noopener noreferrer">npm</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="rl-column rl-gap-s">
-                    <span class="footer-heading">Documentation</span>
-                    <div class="rl-column rl-gap-m footer-links">
-                        <a href="docs/introduction/">Introduction</a>
-                        <a href="docs/install/">Installation</a>
-                        <a href="docs/layouts/column/">Layouts</a>
-                        <a href="docs/utilities/gap/">Utilities</a>
-                        <a href="docs/extras/border/">Extras</a>
-                        <a href="docs/composition/">Composition</a>
-                    </div>
-                </div>
-                <div class="rl-column rl-gap-s">
-                    <span class="footer-heading">License</span>
-                    <div class="rl-column rl-gap-m footer-links">
-                        <a href="https://github.com/relayoutui/relayout/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
-                    </div>
-                </div>
-                <div class="rl-column rl-gap-s">
-                    <span class="footer-heading">Company</span>
-                    <div class="rl-column rl-gap-m footer-links">
-                        <a href="https://my.codesense.dev/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>
-                        <a href="https://my.codesense.dev/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="footer-baseline">
-            <p class="footer-copy">© 2026 Codesense LLC</p>
-        </div>
-    </footer>
+    <!-- The product sites' footer, drawn by product-pages.js from the portal's sites.ts, so its links follow the
+         stage. The deploy writes what it draws into the page (assemble-site.sh). -->
+    <product-footer product="relayout"></product-footer>
 </body>
 </html>
