@@ -31,6 +31,18 @@ mkdir -p "$out/docs"
 cp -a www/. "$out/"
 cp -a "$docs/." "$out/docs/"
 
+# The docs as text for language models (starlight-llms-txt in docs-site/astro.config.mjs). llms.txt lists the texts,
+# with absolute links to them under /docs, and the convention looks for it at the root of the site.
+if [ ! -f "$out/docs/llms.txt" ]; then
+    echo "::error::$out/docs/llms.txt is missing — the docs build did not write it"
+    exit 1
+fi
+if [ -e www/llms.txt ]; then
+    echo "::error::www/llms.txt would be replaced by the docs build's: the texts are made in docs-site"
+    exit 1
+fi
+cp "$out/docs/llms.txt" "$out/llms.txt"
+
 # The sitemap at the root lists the home page, then each page of the docs, which the docs build names in
 # sitemap-0.xml. robots.txt (in www) points crawlers at it.
 {

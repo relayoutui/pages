@@ -12,6 +12,11 @@ head:
 
 Relayout is before 1.0, so a release can rename classes. This page lists the changes that affect markup written for an earlier version.
 
+## 0.8.2
+
+- A command lists the classes that Relayout doesn't have: `npx @relayoutui/relayout check src` names each `rl-` class, `--rl-` variable and `<rl->` element that the installed version lacks, with the name to write, and exits with 1 when it finds one. See [Installation](/docs/install/#checking-the-class-names).
+- An agent skill teaches AI coding agents to lay out pages with the classes, check the names and look at the page at a phone and a desktop width. See [Agent skill](/docs/agent-skill/).
+
 ## 0.8.0
 
 - The colors follow the page's `color-scheme`, no longer the system's setting alone, and Relayout declares none, so they are light until the page sets one. A page that followed the system's dark mode adds one line to keep it:
