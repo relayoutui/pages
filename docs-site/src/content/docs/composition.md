@@ -692,21 +692,25 @@ The Popover API is the other way to build this. Its `popover` attribute gives Es
 
 ### Sidebar that collapses into a drawer
 
-The same `<details>` holds a sidebar. Below `32em` a button opens the sidebar as a drawer over the main area, under the header, and the rest of the main area is dimmed. From `32em` up the sidebar is a column of the row. The drawer is placed against the row that holds the sidebar and the main area, so it stays below the header without knowing its height. Drag the corner of the preview to make it narrower and wider.
+The same `<details>` holds a sidebar. Below `32em` a button in the header opens the sidebar as a drawer over the page, header included, with the rest dimmed, and the main area has the full width. From `32em` up the sidebar is a column of the row. Drag the corner of the preview to make it narrower and wider.
 
 ```html preview
 <style>
-    .body {
+    .shell {
         position: relative;
         container-type: inline-size;
     }
 
-    .drawer {
-        align-self: start;
-        padding: 0.5rem;
+    /* Below 32em the button sits at the start of the header, which leaves room for it */
+    .shell > header {
+        min-height: calc(2.25rem + 2 * var(--rl-space-m));
+        padding-inline-start: calc(2.25rem + 2 * var(--rl-space-m));
     }
 
     .drawer > summary {
+        position: absolute;
+        top: var(--rl-space-m);
+        left: var(--rl-space-m);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -723,10 +727,10 @@ The same `<details>` holds a sidebar. Below `32em` a button opens the sidebar as
         display: none;
     }
 
-    /* A layer over the main area that belongs to the summary: a click on it closes the drawer */
+    /* A layer over the window that belongs to the summary: a click on it closes the drawer */
     .drawer[open] > summary::before {
         content: "";
-        position: absolute;
+        position: fixed;
         inset: 0;
         z-index: 1;
         background: hsl(0 0% 0% / 0.5);
@@ -744,6 +748,11 @@ The same `<details>` holds a sidebar. Below `32em` a button opens the sidebar as
     }
 
     @container (min-width: 32em) {
+        .shell > header {
+            min-height: 0;
+            padding-inline-start: var(--rl-space-m);
+        }
+
         .drawer::details-content {
             content-visibility: visible;
         }
@@ -754,7 +763,6 @@ The same `<details>` holds a sidebar. Below `32em` a button opens the sidebar as
 
         .drawer {
             align-self: stretch;
-            padding: 0;
             border-right: var(--rl-border-default);
         }
 
@@ -768,9 +776,11 @@ The same `<details>` holds a sidebar. Below `32em` a button opens the sidebar as
     }
 </style>
 
-<div class="rl-column" style="height: 16em;">
-    <header class="rl-padding-m">Header</header>
-    <div class="body rl-row rl-nowrap rl-height-fill">
+<div class="shell rl-column" style="height: 16em;">
+    <header class="rl-row rl-gap-m rl-padding-m rl-border-bottom">
+        <strong>Acme</strong>
+    </header>
+    <div class="rl-row rl-nowrap rl-height-fill">
         <details class="drawer">
             <summary aria-label="Sections">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -796,8 +806,10 @@ The same `<details>` holds a sidebar. Below `32em` a button opens the sidebar as
 </div>
 ```
 
-- Neither the `<details>` nor the `<aside>` is positioned, so the drawer and the dimming layer are placed against `.body`, which is also the element the container query measures.
-- Like the menu, the drawer closes on a click outside it and not on Esc, and it shows on wide screens through `::details-content`.
+- Below `32em` the button and the drawer are placed against `.shell`, since nothing between them is positioned: the button over the start of the header, and the drawer over the whole shell, header included. With nothing left in its flow, the `<details>` takes no width in the row, so the main area has the full width.
+- The header's padding and height leave room for the button. Relayout's classes can't do that, since they don't change with the width.
+- The dimming layer is `position: fixed`, so it covers the whole window, and a click anywhere outside the drawer closes it. Here it covers the preview, which stands for the window.
+- Like the menu, the drawer doesn't close on Esc, and it shows on wide screens through `::details-content`.
 
 ### Equal columns that stack on narrow screens
 

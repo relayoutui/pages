@@ -30,8 +30,10 @@
     text-decoration: underline;
 }
 
-/* Resizable from its lower right corner, to see a layout at a narrower width */
+/* Resizable from its lower right corner, to see a layout at a narrower width. It stands for the window: a fixed
+ * layer in a snippet, such as a drawer's dimming, covers the preview and stays under the docs' own bars. */
 .frame {
+    contain: layout;
     resize: horizontal;
     overflow: auto;
     min-width: 8rem;
