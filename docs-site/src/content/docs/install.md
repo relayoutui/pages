@@ -107,6 +107,18 @@ Add a `build-css` script to your `package.json` to build your SCSS into CSS:
 
 Now you can run `npm run build-css`.
 
+## Checking the class names
+
+A class that Relayout doesn't have does nothing and shows no error. To find one in your project:
+
+```
+npx @relayoutui/relayout check src
+```
+
+It lists each `rl-` class, `--rl-` variable and `<rl->` element that the installed version doesn't have, with its file, line and column and the name to write: the class a typo was meant to be, the sizes of a family, or what replaced a name Relayout dropped. It exits with 1 when it finds one, so it can run in CI.
+
+It takes files and folders, and reads a folder with its subfolders, except `node_modules` and folders whose name starts with a dot. It reads any kind of file: HTML, JSX, Vue, CSS and the rest. In a project that loads Relayout from a CDN, with no package installed, `npx` fetches the latest release and checks against it.
+
 ## Existing projects
 
 Relayout loads beside Bootstrap, Tailwind or your own CSS. See [Using Relayout in an existing project](/docs/existing-projects/).
