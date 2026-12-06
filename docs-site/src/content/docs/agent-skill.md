@@ -38,7 +38,7 @@ npx skills add relayoutui/relayout-skills --skill relayout
 
 Or copy the [relayout folder](https://github.com/relayoutui/relayout-skills/tree/main/skills/relayout) of `relayoutui/relayout-skills` into your agent's skills folder, such as `.claude/skills/` in your project for Claude Code.
 
-Each installs into your project, so the skill goes with its repository. `gh skill install --scope user` and `npx skills add -g` install it for all your projects.
+`npx skills add` and a copy put the skill in your project, so it goes with its repository, and so does `gh skill install` with `--scope project`. `gh skill install --scope user` and `npx skills add -g` install it for all your projects.
 
 ## The loop
 

@@ -11,7 +11,7 @@ Run from this folder, in PowerShell or any shell. The first time, install the de
 | Command | What it does |
 |---|---|
 | `npm run dev` | Dev server at http://localhost:4321/docs/. Search says it is unavailable in dev |
-| `npm run build` | Writes the header's version and revision (*Version in the header*) and the Reference page (*Reference page*), then builds the static site into `dist/`, with the search index and a sitemap |
+| `npm run build` | Writes the header's version and revision (*Version in the header*) and the Reference page (*Reference page*), then builds the static site into `dist/`, with the search index, a sitemap, and the docs as text for language models (`llms.txt`, `llms-full.txt`, `llms-small.txt` and the sets in `_llms-txt/`) |
 | `npm run check` | Fails if a page names another Relayout version than the one installed (*Relayout version*), and, after a build, if a page's header stamp isn't that version, if the Reference page lacks a class or a custom property of the stylesheet, or if a page's title is over 60 characters or its description is outside 120 to 160, as search results show them (the docs and the home page) |
 | `npm run preview` | Serves `dist/` at http://localhost:4321/docs/, as it would be deployed |
 

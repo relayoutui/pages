@@ -704,7 +704,7 @@ The same `<details>` holds a sidebar. Below `32em` a button in the header opens 
     /* Below 32em the button sits at the start of the header, which leaves room for it */
     .shell > header {
         min-height: calc(2.25rem + 2 * var(--rl-space-m));
-        padding-inline-start: calc(2.25rem + 2 * var(--rl-space-m));
+        padding-left: calc(2.25rem + 2 * var(--rl-space-m));
     }
 
     .drawer > summary {
@@ -750,7 +750,7 @@ The same `<details>` holds a sidebar. Below `32em` a button in the header opens 
     @container (min-width: 32em) {
         .shell > header {
             min-height: 0;
-            padding-inline-start: var(--rl-space-m);
+            padding-left: var(--rl-space-m);
         }
 
         .drawer::details-content {
