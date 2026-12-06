@@ -24,7 +24,7 @@ The skill is a folder in the [Agent Skills](https://agentskills.io) format, whic
 
 ## Install
 
-With the GitHub CLI, which asks which agent the skill is for; `--agent claude-code` answers it for Claude Code:
+With the GitHub CLI, which asks which agent the skill is for and whether to install it in the project or for all your projects; `--agent claude-code` and `--scope project` answer both:
 
 ```bash
 gh skill install relayoutui/relayout-skills relayout
