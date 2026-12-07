@@ -19,3 +19,6 @@ Thumbs.db
 
 # Written by docs-site/scripts/build-reference.mjs: the Reference page, built from the installed relayout.css
 docs-site/src/content/docs/reference.md
+
+# Written by docs-site/scripts/copy-home-css.mjs: the home page's copy of the installed relayout.css
+www/assets/css/relayout.css

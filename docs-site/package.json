@@ -4,8 +4,8 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node scripts/build-info.mjs && node scripts/build-reference.mjs && astro dev",
-        "build": "node scripts/build-info.mjs && node scripts/build-reference.mjs && astro build",
+        "dev": "node scripts/build-info.mjs && node scripts/build-reference.mjs && node scripts/copy-home-css.mjs && astro dev",
+        "build": "node scripts/build-info.mjs && node scripts/build-reference.mjs && node scripts/copy-home-css.mjs && astro build",
         "check": "node scripts/check-relayout-version.mjs && node scripts/check-build-info.mjs && node scripts/check-reference.mjs && node scripts/check-page-meta.mjs",
         "preview": "astro preview"
     },

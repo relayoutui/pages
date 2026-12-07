@@ -6,6 +6,7 @@ import { satteri } from '@astrojs/markdown-satteri';
 import starlight from '@astrojs/starlight';
 import starlightLlmsTxt from 'starlight-llms-txt';
 import { previewBlocks } from './src/plugins/preview-blocks.mjs';
+import { relayoutVersion } from './src/plugins/relayout-version.mjs';
 
 // OpenPanel's visit counter is added only when the build has a client id: the OPENPANEL_CLIENT_ID repository variable
 // in CI. The same files go to pre.relayout.net and relayout.net, so www/assets/js/analytics.js counts visits to
@@ -16,8 +17,8 @@ export default defineConfig({
     site: 'https://relayout.net',
     base: '/docs',
     markdown: {
-        // Starlight adds its own plugins to this processor
-        processor: satteri({ mdastPlugins: [previewBlocks()] }),
+        // Starlight adds its own plugins to this processor. The version is filled in first, so a preview gets it too
+        processor: satteri({ mdastPlugins: [relayoutVersion(), previewBlocks()] }),
     },
     integrations: [
         starlight({
