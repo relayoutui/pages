@@ -1,0 +1,13 @@
+# Opens the pull request that moves the docs to a new Relayout release: @relayoutui/relayout in docs-site, within a
+# day of its publication on npm. That change is the whole move, since the build writes the version in the examples
+# and copies the stylesheet to the home page (docs-site/README.md, *Relayout version*). No other dependency.
+version: 2
+updates:
+    - package-ecosystem: npm
+      directory: /docs-site
+      schedule:
+          interval: daily
+      allow:
+          - dependency-name: '@relayoutui/relayout'
+      # ^0.8.1 becomes ^0.8.2, so the dependency asks for the version it installs, as npm run check wants
+      versioning-strategy: increase

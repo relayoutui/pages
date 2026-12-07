@@ -1,9 +1,11 @@
 // Writes src/build-info.json, which the docs header reads: the Relayout version the previews run, and the revision of
 // this build.
 //
-// The version is the installed @relayoutui/relayout, the one `npm run check` holds equal to the dependency, the
-// examples and the home page's copy of the CSS, so the header names what the previews on the page run. It is left
-// out before `npm install`.
+// The version is the installed @relayoutui/relayout, the one the build writes in the examples and copies to the home
+// page, so the header names what the previews on the page run. It is left out before `npm install`. When it differs
+// from the version of the last build, Astro's stores of the rendered pages are deleted, node_modules/.astro for
+// `astro build` and .astro/data-store.json for `astro dev`: they are kept by the text of each page, and would keep
+// the examples on the earlier version.
 //
 // The revision is r<mmdd>.<n>: the date of the HEAD commit, and that commit's place among the commits of that day,
 // both in the time zone the commit was made in. Only the commit decides it, so the same commit gets the same
@@ -15,7 +17,7 @@
 //        node scripts/build-info.mjs --revision   print the revision, and exit 1 if there is none
 
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -55,9 +57,29 @@ export function version()
     }
 }
 
+/** The version the last build wrote in src/build-info.json, or null when there is none. */
+function lastBuiltVersion()
+{
+    try
+    {
+        return JSON.parse(readFileSync(path.join(root, 'src/build-info.json'), 'utf8')).version ?? null;
+    }
+    catch
+    {
+        return null;
+    }
+}
+
 export function writeBuildInfo()
 {
     const info = { version: version(), revision: revision() };
+    const last = lastBuiltVersion();
+    if (last && last !== info.version)
+    {
+        rmSync(path.join(root, 'node_modules', '.astro'), { recursive: true, force: true });
+        rmSync(path.join(root, '.astro', 'data-store.json'), { force: true });
+        console.log(`[build-info] Relayout moved from ${last} to ${info.version}: Astro's stores of the pages are deleted`);
+    }
     writeFileSync(path.join(root, 'src/build-info.json'), `${JSON.stringify(info, null, 4)}\n`);
     return info;
 }

@@ -56,9 +56,9 @@ jobs:
           DOCS_REVISION: ${{ steps.revision.outputs.revision }}
           OPENPANEL_CLIENT_ID: ${{ vars.OPENPANEL_CLIENT_ID }}
 
-      # One Relayout version in the dependency, the examples and the home page's CSS, and in the header. A row on the
-      # Reference page for each class and custom property of the stylesheet. Titles of at most 60 characters and
-      # descriptions of 120 to 160, as the built pages have them
+      # One Relayout version, the installed one, in the dependency, the built examples and the home page's CSS, and in
+      # the header, and none written by hand in a page. A row on the Reference page for each class and custom property
+      # of the stylesheet. Titles of at most 60 characters and descriptions of 120 to 160, as the built pages have them
       - name: Check the Relayout version, the header's stamp, the Reference page, and the titles and descriptions
         run: npm run check
         working-directory: docs-site

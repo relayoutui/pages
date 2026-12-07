@@ -13,6 +13,10 @@ if [ ! -f "$docs/index.html" ]; then
     echo "::error::$docs/index.html is missing — build the docs first ('npm run build' in docs-site)"
     exit 1
 fi
+if [ ! -f www/assets/css/relayout.css ]; then
+    echo "::error::www/assets/css/relayout.css is missing — the docs build copies it from the installed Relayout ('npm run build' in docs-site)"
+    exit 1
+fi
 if [ -e www/docs ]; then
     echo "::error::www/docs would be replaced by the docs build: the docs are written in docs-site"
     exit 1

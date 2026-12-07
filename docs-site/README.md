@@ -11,11 +11,12 @@ Run from this folder, in PowerShell or any shell. The first time, install the de
 | Command | What it does |
 |---|---|
 | `npm run dev` | Dev server at http://localhost:4321/docs/. Search says it is unavailable in dev |
-| `npm run build` | Writes the header's version and revision (*Version in the header*) and the Reference page (*Reference page*), then builds the static site into `dist/`, with the search index, a sitemap, and the docs as text for language models (`llms.txt`, `llms-full.txt`, `llms-small.txt` and the sets in `_llms-txt/`) |
-| `npm run check` | Fails if a page names another Relayout version than the one installed (*Relayout version*), and, after a build, if a page's header stamp isn't that version, if the Reference page lacks a class or a custom property of the stylesheet, or if a page's title is over 60 characters or its description is outside 120 to 160, as search results show them (the docs and the home page) |
+| `npm run build` | Writes the header's version and revision (*Version in the header*) and the Reference page (*Reference page*), copies the installed Relayout's stylesheet to the home page (*Relayout version*), then builds the static site into `dist/`, with the search index, a sitemap, and the docs as text for language models (`llms.txt`, `llms-full.txt`, `llms-small.txt` and the sets in `_llms-txt/`) |
+| `npm run check` | After a build, fails if a page writes a Relayout version by hand or names another than the one installed (*Relayout version*), if a page's header stamp isn't that version, if the Reference page lacks a class or a custom property of the stylesheet, or if a page's title is over 60 characters or its description is outside 120 to 160, as search results show them (the docs and the home page) |
 | `npm run preview` | Serves `dist/` at http://localhost:4321/docs/, as it would be deployed |
 
 **On relayout.local.** The Caddyfile in `_local` serves `dist/` at http://relayout.local/docs, beside the home page. Run `npm run build`, then reload; there is no server to restart.
+The home page's stylesheet comes from the build too.
 
 **Search works only after a build.** The index is built with the site, so use `npm run build`, then reload relayout.local or run `npm run preview`, and press Ctrl+K or click Search.
 
@@ -40,20 +41,41 @@ Astro caches the rendered markdown, and a change to the plugin doesn't clear tha
 
 ## Relayout version
 
-The previews use the CSS of the `@relayoutui/relayout` version in `package.json`, so the docs describe a released version. After a Relayout release, move everything that names the version, in one pull request:
+The previews use the CSS of the `@relayoutui/relayout` version in
+`package.json`, so the docs describe a released version. Moving that
+dependency is the whole move to a new release: Dependabot opens the pull
+request that does it within a day of the release (`.github/dependabot.yml`),
+and CI builds and checks it like any other. Everything else that names the
+version takes it from the installed package when the site is built:
 
-1. `npm install @relayoutui/relayout@^<version>` in this folder, which changes `package.json` and the lockfile.
-2. The examples in `src/content/docs/install.md` (CDN, local file and npm) and `src/content/docs/web-components.md` name the version, written by hand: write the new one.
-3. The home page's copy of the CSS, `../www/assets/css/relayout.css`: copy it again from `node_modules/@relayoutui/relayout/dist/css/`.
-4. The pages the release changes, with its entry in `src/content/docs/changelog.md`.
+- The examples write `{{version}}` where they name the version, in text,
+  inline code and code blocks: `@relayoutui/relayout@{{version}}`.
+  `src/plugins/relayout-version.mjs` fills it in as the pages are rendered,
+  for the pages and the texts for language models alike.
+- `scripts/copy-home-css.mjs` copies the package's `relayout.css` to the home
+  page, `../www/assets/css/relayout.css`, which isn't committed.
+- Astro keeps the rendered pages by their text, in `node_modules/.astro` for
+  a build and in `.astro/data-store.json` for `npm run dev`, so a page whose
+  text didn't change would keep the earlier version. `scripts/build-info.mjs`
+  deletes both when the installed version differs from the last build's.
 
-`npm run check` finds what was missed. It lists each example, by file and line, that names another version than the installed one, a dependency that isn't the installed version, and a copy of the CSS on the home page that is another version or differs from the package's file, and CI runs it before the build is deployed. The changelog is left out, since it names the versions that changed things. The check can't see the README of the Relayout repo, which names the version in its CDN example too: change it there.
+The pages a release changes, and its entry in
+`src/content/docs/changelog.md`, are written with the change, before the
+release, so the pull request for the version is the dependency alone.
+
+`npm run check` fails on a version written by hand in a page or in the home
+page, on a built page that names another version than the installed one or
+still says `{{version}}`, on a dependency that asks for another version than
+the installed one, and on a home page copy of the CSS that isn't the
+package's. CI runs it before the build is deployed. The changelog is left
+out, since it names the versions that changed things.
 
 ## Version in the header
 
 The header shows `v0.8.0-r1116.2` after the "Docs" label: the version of Relayout the previews run, and the revision of the build. Hovering over it says both in words. It is hidden at 64rem and below, where it would crowd the search box.
 
-- The version is the installed `@relayoutui/relayout`, which `npm run check` holds equal to the dependency, the examples and the home page's CSS.
+- The version is the installed `@relayoutui/relayout`, the one the build
+  writes in the examples and copies to the home page.
 - The revision is `r<mmdd>.<n>`: the date of the latest commit and its place among that day's commits. The same commit gets the same revision on any machine, and re-running a workflow doesn't change it. It needs the whole history, so a shallow clone shows the version only, and CI, which checks out with `fetch-depth: 0`, fails the check without a revision. `DOCS_REVISION` sets it by hand.
 - `scripts/build-info.mjs` writes both to `src/build-info.json`, which isn't committed. `npm run dev` and `npm run build` run it first.
 
