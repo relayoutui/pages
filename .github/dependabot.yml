@@ -11,3 +11,8 @@ updates:
           - dependency-name: '@relayoutui/relayout'
       # ^0.8.1 becomes ^0.8.2, so the dependency asks for the version it installs, as npm run check wants
       versioning-strategy: increase
+      # Version updates wait 3 days after a release unless a package is excluded from the cooldown. The wait holds
+      # back a hijacked release of someone else's package; a Relayout release is our own, approved on npm with 2FA
+      cooldown:
+          exclude:
+              - '@relayoutui/relayout'
