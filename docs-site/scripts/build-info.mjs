@@ -3,8 +3,9 @@
 //
 // The version is the installed @relayoutui/relayout, the one the build writes in the examples and copies to the home
 // page, so the header names what the previews on the page run. It is left out before `npm install`. When it differs
-// from the version of the last build, Astro's cache of the rendered pages (node_modules/.astro) is deleted: it is
-// kept by the text of each page, and would keep the examples on the earlier version.
+// from the version of the last build, Astro's stores of the rendered pages are deleted, node_modules/.astro for
+// `astro build` and .astro/data-store.json for `astro dev`: they are kept by the text of each page, and would keep
+// the examples on the earlier version.
 //
 // The revision is r<mmdd>.<n>: the date of the HEAD commit, and that commit's place among the commits of that day,
 // both in the time zone the commit was made in. Only the commit decides it, so the same commit gets the same
@@ -76,7 +77,8 @@ export function writeBuildInfo()
     if (last && last !== info.version)
     {
         rmSync(path.join(root, 'node_modules', '.astro'), { recursive: true, force: true });
-        console.log(`[build-info] Relayout moved from ${last} to ${info.version}: Astro's cache of the pages is deleted`);
+        rmSync(path.join(root, '.astro', 'data-store.json'), { force: true });
+        console.log(`[build-info] Relayout moved from ${last} to ${info.version}: Astro's stores of the pages are deleted`);
     }
     writeFileSync(path.join(root, 'src/build-info.json'), `${JSON.stringify(info, null, 4)}\n`);
     return info;

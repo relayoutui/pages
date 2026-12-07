@@ -54,10 +54,10 @@ version takes it from the installed package when the site is built:
   for the pages and the texts for language models alike.
 - `scripts/copy-home-css.mjs` copies the package's `relayout.css` to the home
   page, `../www/assets/css/relayout.css`, which isn't committed.
-- Astro keeps the rendered pages in `node_modules/.astro`, by their text, so
-  a page whose text didn't change would keep the earlier version.
-  `scripts/build-info.mjs` deletes that cache when the installed version
-  differs from the last build's.
+- Astro keeps the rendered pages by their text, in `node_modules/.astro` for
+  a build and in `.astro/data-store.json` for `npm run dev`, so a page whose
+  text didn't change would keep the earlier version. `scripts/build-info.mjs`
+  deletes both when the installed version differs from the last build's.
 
 The pages a release changes, and its entry in
 `src/content/docs/changelog.md`, are written with the change, before the
