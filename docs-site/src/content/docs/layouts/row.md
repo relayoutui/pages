@@ -64,6 +64,6 @@ The row layout creates a natural flowing horizontal arrangement:
 - **Main axis**: Horizontal (controlled by `justify-content`)
 - **Cross axis**: Vertical (controlled by `align-items`)
 - **Intrinsic sizing**: Elements take only the space they need, unless they have `rl-width-fill`
-- **Margins**: The browser's margins above and below an element, such as a paragraph's, come off, so the row is as tall as its tallest element. A margin your own CSS sets still applies
+- **Margins**: The browser's margins above and below an element, such as a paragraph's, come off, so the row is as tall as its tallest element. A margin your own CSS sets still applies, unless you keep it in a cascade layer that comes before Relayout's ([Tailwind classes on a layout](/docs/existing-projects/#tailwind-classes-on-a-layout))
 
 The row is the layout for anything placed side by side: headers, toolbars, sidebars next to content, tags, and button groups. Unlike grid layouts with equal cells, rows adapt to the size of their content.

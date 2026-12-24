@@ -50,6 +50,6 @@ The column layout is a fundamental vertical layout pattern with specific charact
 - **Gap behavior**: Uses CSS flexbox `gap` property for consistent spacing
 - **Vertical space**: By default, columns only take as much vertical space as their content needs
 - **No shrinking**: Elements keep their height; only an `rl-height-fill` element grows or shrinks
-- **Margins**: The browser's margins above and below a heading, a paragraph or a list come off the column's elements, so the gap is the only space between them. A margin your own CSS sets still applies, and text inside an element keeps its margins
+- **Margins**: The browser's margins above and below a heading, a paragraph or a list come off the column's elements, so the gap is the only space between them. A margin your own CSS sets still applies, unless you keep it in a cascade layer that comes before Relayout's ([Tailwind classes on a layout](/docs/existing-projects/#tailwind-classes-on-a-layout)). Text inside an element keeps its margins, and so do a `dialog` and a popover, which the browser centers with them
 
 The column is ideal when you need consistent vertical spacing and want elements to sit one below another without manual margin management.

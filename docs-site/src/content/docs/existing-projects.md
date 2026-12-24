@@ -58,7 +58,7 @@ Set each property from one source. When both set the same one, for example `p-3`
 
 ## Tailwind classes on a layout
 
-Relayout winning also means that a Tailwind class can't hide or turn a Relayout layout. `class="rl-row hidden"` stays a flex row, and `flex-col` on it leaves it a row, so `md:hidden` never hides a layout. To let Tailwind's classes win, load Relayout into a cascade layer of its own, after Tailwind's `base` and before its `components` and `utilities`:
+Relayout winning also means that a Tailwind class can't hide or turn a Relayout layout. `class="rl-row hidden"` stays a flex row, and `flex-col` on it leaves it a row, so `md:hidden` never hides a layout. Relayout's defaults beat Tailwind's classes too: a column, a row and a grid take the browser's margins off their elements in the `rl-defaults` cascade layer, which comes after Tailwind's layers when `relayout.css` loads after Tailwind, so `mt-4` or `mt-auto` on a layout's element gives no margin. To let Tailwind's classes win, load Relayout into a cascade layer of its own, after Tailwind's `base` and before its `components` and `utilities`:
 
 ```css
 @layer theme, base, relayout, components, utilities;
@@ -66,7 +66,7 @@ Relayout winning also means that a Tailwind class can't hide or turn a Relayout 
 @import "tailwindcss";
 ```
 
-The first line sets the order of the layers, so it goes before both imports. Measured with Tailwind CSS 4.3.5: `hidden` and `flex-col` then win on a layout, and `rl-padding-*` and `rl-border` still beat Tailwind's reset, Preflight, which sets every element's padding and border to 0 in the `base` layer. In a layer before `base`, Relayout would lose to Preflight, and its padding and borders would be gone. Inside the `relayout` layer, `rl-padding-*` and `rl-radius-*` still beat Relayout's own defaults.
+The first line sets the order of the layers, so it goes before both imports. Measured with Tailwind CSS 4.3.5: `hidden` and `flex-col` then win on a layout, `mt-*` and `mb-*` on its elements apply, and `rl-padding-*` and `rl-border` still beat Tailwind's reset, Preflight, which sets every element's padding and border to 0 in the `base` layer. In a layer before `base`, Relayout would lose to Preflight, and its padding and borders would be gone. Inside the `relayout` layer, `rl-padding-*` and `rl-radius-*` still beat Relayout's own defaults.
 
 ## Colors, fonts and shadows
 
