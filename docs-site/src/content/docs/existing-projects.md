@@ -66,7 +66,7 @@ Relayout winning also means that a Tailwind class can't hide or turn a Relayout 
 @import "tailwindcss";
 ```
 
-The first line sets the order of the layers, so it goes before both imports. Measured with Tailwind CSS 4.3.5: `hidden` and `flex-col` then win on a layout, `mt-*` and `mb-*` on its elements apply, and `rl-padding-*` and `rl-border` still beat Tailwind's reset, Preflight, which sets every element's padding and border to 0 in the `base` layer. In a layer before `base`, Relayout would lose to Preflight, and its padding and borders would be gone. Inside the `relayout` layer, `rl-padding-*` and `rl-radius-*` still beat Relayout's own defaults.
+The first line sets the order of the layers, so it goes before both imports. Measured with Tailwind CSS 4.3.5: `hidden` and `flex-col` then win on a layout, `mt-*` and `mb-*` on its elements apply, and `rl-padding-*` and `rl-border` still beat Tailwind's reset, Preflight, which sets every element's padding and border to 0 in the `base` layer. A margin set in Tailwind's `base` layer, such as a heading style there, still comes off a layout's elements, since `base` comes before `relayout`: set it in `components` or outside a layer, where it applies. In a layer before `base`, Relayout would lose to Preflight, and its padding and borders would be gone. Inside the `relayout` layer, `rl-padding-*` and `rl-radius-*` still beat Relayout's own defaults.
 
 ## Colors, fonts and shadows
 
