@@ -136,24 +136,26 @@ The fill element stretches across the column, even when the column aligns its el
 
 ### `rl-width-fill`
 
-The fill element takes the width the other elements leave. In a row that wraps, it is at least 16rem (256px) wide, so when less is left next to the others, it moves to a line of its own and takes the whole line. Resize the preview to see it wrap.
+The fill element takes the width the other elements leave. In a row that wraps, it is at least 8rem (128px) wide, so when less is left next to the others, it moves to a line of its own and takes the whole line. Resize the preview to see it wrap.
 
 ```html preview debug
 <div class="rl-row rl-align-start rl-gap-m">
-    <div class="rl-border rl-padding-m" style="width: 10em;">Sidebar</div>
-    <div class="rl-width-fill rl-border rl-padding-m">Main content takes the remaining width, and moves below the sidebar when less than 16rem is left.</div>
+    <div class="rl-border rl-padding-m" style="width: 10em;">Fixed width</div>
+    <div class="rl-width-fill rl-border rl-padding-m">Takes the remaining width, and moves below when less than 8rem is left.</div>
 </div>
 ```
 
 In a row with `rl-nowrap`, the fill element never wraps, has no minimum, and can get narrower than its content instead. In a strip that scrolls, `rl-nowrap-scroll`, it has no minimum either: it takes what the others leave, down to its longest word.
 
-Several fill elements share the remaining width equally, whatever their content. With `rl-nowrap`, they never wrap and stay the same width. In a row that wraps, each one is at least the minimum, so two of them stack when the row is narrower than two minimums and the gap between them: 520px with an 8px gap. Use a [grid](/docs/layouts/grid/) for equal cells that stack on narrow screens.
+Several fill elements share the remaining width equally, whatever their content. With `rl-nowrap`, they never wrap and stay the same width. In a row that wraps, each one is at least the minimum, so two of them stack when the row is narrower than two minimums and the gap between them: 264px with an 8px gap. Use a [grid](/docs/layouts/grid/) for equal cells that stack on narrow screens.
 
 ### The minimum in a row that wraps
 
-The minimum keeps the content beside a sidebar from being squeezed. Without it, a fill element moved to its own line only when its longest word no longer fit, so on a phone 360px wide, the text beside a 12em sidebar was a column 160px wide. With it, the content beside a 12em sidebar and an 8px gap moves below the sidebar under 456px, which is every phone, and stays beside it on a tablet and up.
+The minimum keeps the text beside the others from being squeezed. Without it, a fill element moved to its own line only when its longest word no longer fit, so the text beside a sidebar or a picture could end up a column of one or two words. With it, the text is never narrower than 128px: with less left, it moves to a line of its own.
 
-The minimum is the variable `--rl-fill-min`, a length, `16rem` by default. It is never more than the row's width, so a fill element on a line of its own is as wide as the row and no wider. Set it on `:root` for the whole page, or on one row:
+Content beside a sidebar needs more room to read, so the [sidebar recipes](/docs/composition/#sidebar-that-moves-below-the-content-on-narrow-screens) set `--rl-fill-min: 16rem` on their row: the content beside a 12em sidebar and an 8px gap then moves below the sidebar under 456px, which is every phone, and stays beside it on a tablet and up.
+
+The minimum is the variable `--rl-fill-min`, a length, `8rem` by default. It is never more than the row's width, so a fill element on a line of its own is as wide as the row and no wider. Set it on `:root` for the whole page, or on one row:
 
 ```css
 :root {
@@ -165,7 +167,7 @@ The minimum is the variable `--rl-fill-min`, a length, `16rem` by default. It is
 }
 ```
 
-A smaller value keeps the fill element beside the others longer, and `0px` keeps it beside them at any width, getting narrower. In a header with a 120px logo, an 8px gap and a navigation that fills the rest, the default moves the navigation below the logo on a screen narrower than 384px. With `0px` on the header, as above, it stays beside the logo.
+A larger value moves the fill element below the others sooner, a smaller one keeps it beside them longer, and `0px` keeps it beside them at any width, getting narrower. In a header with a 120px logo, an 8px gap and a navigation that fills the rest, the default moves the navigation below the logo on a screen narrower than 256px. With `0px` on the header, as above, it stays beside the logo.
 
 Content wider than the fill element, such as a long line of code or a wide table, doesn't widen it: it shows past the element. Put `rl-scroll` on that content, and it scrolls inside the element while the page doesn't.
 
@@ -380,7 +382,7 @@ Fill elements nest: each panel column takes half the width, and inside it, the l
   - In a row: stretches to the row's height (`align-self: stretch`)
 
 - **`rl-width-fill`**:
-  - In a row: grows to take the remaining width (`flex: 999 1 0`). In a row that wraps it is at least `--rl-fill-min` wide, 16rem, or the row's width when that is less (`min-width: min(100%, var(--rl-fill-min))`), and moves to its own line before it gets narrower; with `rl-nowrap`, it can get narrower than its content instead
+  - In a row: grows to take the remaining width (`flex: 999 1 0`). In a row that wraps it is at least `--rl-fill-min` wide, 8rem, or the row's width when that is less (`min-width: min(100%, var(--rl-fill-min))`), and moves to its own line before it gets narrower; with `rl-nowrap`, it can get narrower than its content instead
   - In a column: stretches across the column's width (`align-self: stretch`)
 
 - **`rl-height-screen`**, **`rl-height-screen-min`**:
@@ -394,7 +396,7 @@ Fill elements nest: each panel column takes half the width, and inside it, the l
 - **Common patterns**:
   - Header + content + footer: `rl-height-fill` on the content; the page scrolls when the column has `rl-height-screen-min`
   - Fixed header with a scrolling content area: a column with a set `height`, and `rl-height-fill rl-scroll` on the content
-  - Sidebar next to content: `rl-width-fill` on the content
+  - Sidebar next to content: `rl-width-fill` on the content, and `--rl-fill-min: 16rem` on the row so the content moves below the sidebar on a phone
   - App shell: a column with `rl-height-screen`, an `rl-row rl-nowrap rl-height-fill` inside it, and `rl-height-fill rl-scroll` on each area that scrolls
 
 The [recipes](/docs/composition/#recipes) put these together.

@@ -31,7 +31,7 @@ The align utility places the elements of a layout along its cross axis, the one 
 | Grid | Vertical, within each cell | `stretch` |
 | Frame | Vertical | `center` |
 
-In a column, `start`, `center` and `end` also set the text alignment, and make each element only as wide as it needs. The text alignment is a default: `rl-text-start`, `rl-text-center` or `rl-text-end` on the column, or a rule of your own, overrides it. `baseline` places the elements of a column as `start` does, and leaves the text alone. An element with `rl-width-fill` in a column, or `rl-height-fill` in a row, stretches whatever the value ([Fill and scroll](/docs/utilities/height/)). [Justify](/docs/utilities/justify/) places the elements along the main axis.
+In a column, `start`, `center` and `end` also set the text alignment, and make each element only as wide as it needs. The text alignment is a default, in the cascade layer `rl-defaults`: `rl-text-start`, `rl-text-center` or `rl-text-end` on the column overrides it, and so does a rule of your own for the column, unless you keep that rule in a cascade layer that comes before Relayout's. A rule for an element in the column sets that element's own alignment, in any layer. Inside a shadow root, a rule of the component's own beats the default of an [`rl-div`](/docs/web-components/), from a cascade layer too. `baseline` places the elements of a column as `start` does, and leaves the text alone. An element with `rl-width-fill` in a column, or `rl-height-fill` in a row, stretches whatever the value ([Fill and scroll](/docs/utilities/height/)). [Justify](/docs/utilities/justify/) places the elements along the main axis.
 
 ## Align with column layout
 

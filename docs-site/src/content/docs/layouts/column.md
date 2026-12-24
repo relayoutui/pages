@@ -46,9 +46,10 @@ The column layout is a fundamental vertical layout pattern with specific charact
 
 - **Main axis**: Vertical (controlled by `justify-content`)
 - **Cross axis**: Horizontal (controlled by `align-items`)
-- **Text alignment**: `rl-align-start`, `rl-align-center` and `rl-align-end` also set the text alignment, as a default that `rl-text-*` or a rule of your own overrides
+- **Text alignment**: `rl-align-start`, `rl-align-center` and `rl-align-end` also set the text alignment, as a default that `rl-text-*` or a rule of your own for the column overrides, unless you keep that rule in a cascade layer that comes before Relayout's. A rule for an element in the column sets that element's own alignment, in any layer. Inside a shadow root, a rule of the component's own beats the default of an [`rl-div`](/docs/web-components/), from a cascade layer too
 - **Gap behavior**: Uses CSS flexbox `gap` property for consistent spacing
 - **Vertical space**: By default, columns only take as much vertical space as their content needs
 - **No shrinking**: Elements keep their height; only an `rl-height-fill` element grows or shrinks
+- **Margins**: The browser's margins above and below a heading, a paragraph or a list come off the column's elements, so the gap is the only space between them. A margin your own CSS sets still applies, unless you keep it in a cascade layer that comes before Relayout's ([Tailwind classes on a layout](/docs/existing-projects/#tailwind-classes-on-a-layout)). Inside a shadow root, a margin the component's own CSS sets on an element of an [`rl-div`](/docs/web-components/) applies, from a cascade layer too. Text inside an element keeps its margins, and so do a `dialog` and a popover, which the browser centers with them
 
 The column is ideal when you need consistent vertical spacing and want elements to sit one below another without manual margin management.

@@ -9,18 +9,25 @@
     line-height: 1.5;
 }
 
-/* The heading and paragraph spacing the snippets were written with */
+/* The heading and paragraph spacing the snippets were written with, outside a layout: a column, a row and a grid take
+ * the margins off their elements, as on a reader's page, and these rules would beat that */
 .content :is(h1, h2) {
-    margin: 0.125em 0 0.25em;
     padding: 0;
+}
+
+.content :is(h1, h2):not(:is(.rl-column, .rl-row, .rl-grid) > *) {
+    margin: 0.125em 0 0.25em;
 }
 
 .content :is(h3, h4, h5, h6) {
-    margin: 0.5em 0 0.25em;
     padding: 0;
 }
 
-.content p {
+.content :is(h3, h4, h5, h6):not(:is(.rl-column, .rl-row, .rl-grid) > *) {
+    margin: 0.5em 0 0.25em;
+}
+
+.content p:not(:is(.rl-column, .rl-row, .rl-grid) > *) {
     margin: 0.5em 0;
 }
 

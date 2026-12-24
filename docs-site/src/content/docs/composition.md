@@ -442,23 +442,23 @@ A preview can't scroll the window, so this one scrolls an area of its own, which
 
 ### Sidebar that moves below the content on narrow screens
 
-The content takes the width the sidebar leaves. It is at least 16rem (256px) wide, so when less is left next to the sidebar, it moves below it and takes the whole width: with a 12em sidebar and `rl-gap-m`, under 456px, which is every phone. The page scrolls as a whole; nothing scrolls inside. Resize the preview to see it wrap.
+The content takes the width the sidebar leaves. The row sets its minimum to 16rem (256px), twice the default, since content narrower than that is hard to read beside a sidebar: when less is left next to the sidebar, the content moves below it and takes the whole width. With a 12em sidebar and `rl-gap-m`, that is under 456px, which is every phone. The page scrolls as a whole; nothing scrolls inside. Resize the preview to see it wrap.
 
 ```html preview debug
-<div class="rl-row rl-align-start rl-gap-m">
+<div class="rl-row rl-align-start rl-gap-m" style="--rl-fill-min: 16rem;">
     <aside style="width: 12em;">Sidebar</aside>
     <main class="rl-width-fill">The main content takes the remaining width, and moves below the sidebar when less than 16rem is left.</main>
 </div>
 ```
 
-To keep the content beside the sidebar on narrower screens, set a smaller minimum on the row, such as `style="--rl-fill-min: 12rem;"` ([The minimum in a row that wraps](/docs/utilities/height/#the-minimum-in-a-row-that-wraps)).
+To keep the content beside the sidebar on narrower screens, set a smaller minimum on the row, such as `--rl-fill-min: 12rem`, or leave it at the default, 8rem ([The minimum in a row that wraps](/docs/utilities/height/#the-minimum-in-a-row-that-wraps)).
 
 ### Sidebar after the content
 
-With the sidebar last, it is on the right, and it is the sidebar that moves below the content on a narrow screen.
+With the sidebar last, it is on the right, and it is the sidebar that moves below the content on a narrow screen. The row sets the same 16rem minimum.
 
 ```html preview debug
-<div class="rl-row rl-align-start rl-gap-m">
+<div class="rl-row rl-align-start rl-gap-m" style="--rl-fill-min: 16rem;">
     <main class="rl-width-fill">The main content comes first. On a narrow screen the sidebar moves below it.</main>
     <aside style="width: 12em;">Sidebar</aside>
 </div>
@@ -494,14 +494,14 @@ A label above its field needs no CSS: it is a column. Labels beside their fields
 
 ### A picture beside text
 
-The picture has a width of its own, and the text takes the width it leaves. The text is at least 16rem (256px) wide, so on a phone it moves below the picture. For the picture on the right, put it last, and it is the picture that moves below the text.
+The picture has a width of its own, and the text takes the width it leaves. The text is at least 8rem (128px) wide, so it moves below the picture only when less is left; set a larger `--rl-fill-min` on the row, such as 16rem, to move it below on a phone. For the picture on the right, put it last, and it is the picture that moves below the text.
 
 ```html preview
 <div class="rl-row rl-align-start rl-gap-l">
     <img src="/docs/frame-landscape.svg" alt="" style="width: 8em;" />
     <div class="rl-column rl-gap-s rl-width-fill">
         <strong>A title for the picture</strong>
-        <p>The text takes the width the picture leaves, and moves below it when less than 16rem is left.</p>
+        <p>The text takes the width the picture leaves, and moves below it when less than 8rem is left.</p>
     </div>
 </div>
 ```
