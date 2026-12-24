@@ -46,7 +46,7 @@ The column layout is a fundamental vertical layout pattern with specific charact
 
 - **Main axis**: Vertical (controlled by `justify-content`)
 - **Cross axis**: Horizontal (controlled by `align-items`)
-- **Text alignment**: `rl-align-start`, `rl-align-center` and `rl-align-end` also set the text alignment, as a default that `rl-text-*` or a rule of your own for the column overrides, unless you keep that rule in a cascade layer that comes before Relayout's. A rule for an element sets that element's own alignment, in any layer
+- **Text alignment**: `rl-align-start`, `rl-align-center` and `rl-align-end` also set the text alignment, as a default that `rl-text-*` or a rule of your own for the column overrides, unless you keep that rule in a cascade layer that comes before Relayout's. A rule for an element in the column sets that element's own alignment, in any layer. Inside a shadow root, a rule of the component's own beats the default of an [`rl-div`](/docs/web-components/), from a cascade layer too
 - **Gap behavior**: Uses CSS flexbox `gap` property for consistent spacing
 - **Vertical space**: By default, columns only take as much vertical space as their content needs
 - **No shrinking**: Elements keep their height; only an `rl-height-fill` element grows or shrinks
