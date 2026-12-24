@@ -335,5 +335,6 @@ The grid layout uses CSS Grid for responsive cells of equal width:
 - **Default variant**: `rl-grid` alone uses auto-fit with 6.25rem minimum (same as `rl-grid-fit-s`)
 - **Responsive cells**: The number of cells per line adjusts automatically based on container width and minimum size
 - **Alignment**: `rl-align-*` places elements down their cell. `rl-justify-*` does nothing in a grid
+- **Margins**: The browser's margins above and below a cell, such as a heading's or a paragraph's, come off, so the gap is the only space between the rows. A margin your own CSS sets still applies, and text inside a cell keeps its margins
 
 The grid is ideal for card layouts, image galleries, product listings, and any collection where items should be displayed in cells of equal width that adapt responsively. Use auto-fit when the cells should share the row, auto-fill when you want a more rigid structure.

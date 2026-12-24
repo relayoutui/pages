@@ -50,5 +50,6 @@ The column layout is a fundamental vertical layout pattern with specific charact
 - **Gap behavior**: Uses CSS flexbox `gap` property for consistent spacing
 - **Vertical space**: By default, columns only take as much vertical space as their content needs
 - **No shrinking**: Elements keep their height; only an `rl-height-fill` element grows or shrinks
+- **Margins**: The browser's margins above and below a heading, a paragraph or a list come off the column's elements, so the gap is the only space between them. A margin your own CSS sets still applies, and text inside an element keeps its margins
 
 The column is ideal when you need consistent vertical spacing and want elements to sit one below another without manual margin management.
